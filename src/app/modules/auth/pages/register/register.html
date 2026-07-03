@@ -1,0 +1,144 @@
+<div class="min-h-screen w-full bg-[#3388f5] flex items-center justify-center p-4 sm:p-8">
+  <div class="w-full max-w-6xl flex flex-col sm:flex-row relative items-stretch">
+    <!-- Sección Izquierda: Texto Descriptivo y Botón de Regreso -->
+    <div class="relative w-full sm:w-1/2 p-8 flex flex-col justify-between items-start">
+      <div class="absolute top-8 left-8 z-10">
+        <button [routerLink]="['/home']"
+          class="text-white text-2xl cursor-pointer hover:text-gray-200 transition-colors">
+          <i class="fas fa-arrow-left"></i>
+        </button>
+      </div>
+
+      <div class="flex items-center justify-start h-full pt-16 sm:pt-0">
+        <div class="max-w-md text-white">
+          <h1 class="text-4xl sm:text-5xl font-bold mb-4 sm:mb-8 leading-tight">
+            Da el primer paso!
+          </h1>
+          <p class="text-lg sm:text-xl leading-relaxed opacity-90">
+            Comienza hoy con el respaldo que tu negocio merece. Te acompañamos
+            en cada paso con atención personalizada y soporte ágil. ¡Estamos
+            aquí para ayudarte!
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sección Derecha: Contenedor del Formulario de Registro -->
+    <div class="w-full sm:w-1/2 flex items-center justify-center p-4 sm:p-8">
+      <div class="bg-white bg-opacity-90 backdrop-blur-sm rounded-2xl shadow-2xl p-6 sm:p-8 w-full max-w-md">
+        <div class="flex items-center justify-between mb-6">
+          <h2 class="text-2xl sm:text-3xl font-bold text-gray-800">
+            Registra tu Empresa
+          </h2>
+          <div class="bg-gray-200 p-2 rounded-lg">
+            <i class="fas fa-briefcase text-gray-600"></i>
+          </div>
+        </div>
+
+        <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="space-y-4">
+          <div class="w-full">
+            <input type="text" placeholder="Nombre de la empresa..." formControlName="nombreEmpresa"
+              class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500" />
+          </div>
+
+          <div class="w-full">
+            <input type="text" placeholder="NIT de la empresa..." formControlName="nit"
+              class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500" />
+          </div>
+
+          <div class="w-full">
+            <input type="text" placeholder="Código de la empresa..." formControlName="codigoEmpresa"
+              class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500" />
+          </div>
+
+          <div class="w-full">
+            <input type="text" placeholder="Correo..." formControlName="correo"
+              class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500" />
+          </div>
+
+          <div class="w-full">
+            <input type="text" placeholder="Teléfono..." formControlName="telefono"
+              class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500" />
+          </div>
+
+          <div class="flex flex-wrap gap-4"> 
+            <div class="w-full sm:w-[calc(50%-8px)]">
+              <select
+                formControlName="idDepartamento"
+                class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500"
+                required>
+                <option value="" disabled selected>Departamento...</option>
+                <option *ngFor="let item of departaments" [value]="item.id">
+                  {{ item.nombre }}
+                </option>
+              </select>
+            </div>
+
+            <div class="w-full sm:w-[calc(50%-8px)]">
+              <select
+                formControlName="idCiudad"
+                (change)="onCitiesChange()"
+                class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500"
+                required>
+                <option value="" disabled selected>Ciudad...</option>
+                <option *ngFor="let city of filteredCities" [value]="city.id">
+                  {{ city.nombre }}
+                </option>
+              </select>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-4"> <div class="w-full sm:w-[calc(50%-8px)]"> <select
+                formControlName="idCorregimiento"
+                class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500"
+                required>
+                <option value="" disabled selected>Corregimiento...</option>
+                <option *ngFor="let cor of filteredCorregimientos" [value]="cor.id">
+                  {{ cor.nombre }}
+                </option>
+              </select>
+            </div>
+
+            <div class="w-full sm:w-[calc(50%-8px)]"> <input
+                type="text"
+                placeholder="Dirección (Opcional)"
+                formControlName="descripcionDireccion"
+                class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500"
+              />
+            </div>
+          </div>
+
+          <div class="w-full">
+            <input type="text" placeholder="Usuario..." formControlName="usuario"
+              class="w-full px-4 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500" />
+          </div>
+
+          <div class="mb-4 relative w-full">
+            <input
+              [type]="showPassword ? 'text' : 'password'"
+              placeholder="Contraseña..."
+              formControlName="password"
+              class="w-full px-4 pr-10 py-2 text-lg bg-gray-100 border-none rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-400 placeholder-gray-500"
+            />
+            <span
+              class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-500 cursor-pointer"
+              (click)="togglePasswordVisibility()">
+              <i [ngClass]="showPassword ? 'fas fa-eye' : 'fas fa-eye-slash'"></i>
+            </span>
+          </div>
+
+          <div class="">
+            <button
+              type="submit"
+              [disabled]="registerForm.invalid || isLoading"
+              [class.opacity-50]="registerForm.invalid || isLoading"
+              class="cursor-pointer w-auto px-12 py-2 bg-[#3388f5] hover:bg-blue-700 text-white text-xl font-medium rounded-md transition-colors disabled:cursor-not-allowed flex items-center justify-center mx-auto"
+            >
+              Enviar
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
